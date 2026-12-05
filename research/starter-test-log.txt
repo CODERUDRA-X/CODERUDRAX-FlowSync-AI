@@ -1,0 +1,13 @@
+test_bad_config (test_core.Tests.test_bad_config) ... ok
+test_clearance (test_core.Tests.test_clearance) ... ok
+test_clock (test_core.Tests.test_clock) ... ok
+test_conservation_and_repeatability (test_core.Tests.test_conservation_and_repeatability) ... ok
+test_invalid_samples (test_core.Tests.test_invalid_samples) ... ok
+test_max_green (test_core.Tests.test_max_green) ... ok
+test_no_direct_green_switch (test_core.Tests.test_no_direct_green_switch) ... ok
+test_stale_fallback (test_core.Tests.test_stale_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK
