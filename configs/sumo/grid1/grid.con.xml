@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+  <connection from="n0_1__n1_1" to="n1_1__n2_1" fromLane="0" toLane="0" />
+  <connection from="n2_1__n1_1" to="n1_1__n0_1" fromLane="0" toLane="0" />
+  <connection from="n1_0__n1_1" to="n1_1__n1_2" fromLane="0" toLane="0" />
+  <connection from="n1_2__n1_1" to="n1_1__n1_0" fromLane="0" toLane="0" />
+</connections>
