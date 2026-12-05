@@ -1,0 +1,9 @@
+# Canonical architecture and decisions
+
+The source report's five-layer sensing/detection/extraction/decision/output intent and presentation's area-weighted mixed traffic/four PPO agents/emergency priority remain design inputs. We deliberately replaced the dual decision path with one controller per node and a shared versioned feature contract. Original code, checkpoints and notebook are archived; no legacy module is imported by the canonical runtime.
+
+`State` uses N/S/E/W travel direction (not camera strip or approach labels), tick sequence, queues, PCU estimates, downstream queues, confidence and emergency candidates. The 13-element policy feature contract is in `engine.FEATURES`. Inputs must be finite and fresh; degraded input falls back to modeled fixed timing. No runtime policy bypasses the simulated transition state machine. Startup red, minimum green, maximum green, yellow and all-red are illustrative model ticks, not approved signal timings. Controller timing is intentionally independent of AI.
+
+The linked graph has four intersections and straight movements only. Each departure either transfers to its next node (one hop/tick) or exits. Boundary arrivals wait outside capacity and count in queue integral; conservation is asserted each tick. Downstream blockage prevents transfer. PCU constants are illustrative, not IRC compliance. Perception's normalized ROI footpoint test is not world-plane calibration; greedy IoU identity is not ByteTrack and no physical speed is inferred.
+
+The console uses a loopback-only, bounded-thread HTTP server, immutable-per-update snapshots under a lock, fixed static routes, bounded phase events, client polling and explicit failure/disconnect indication. It is a local development console, not a public service. No physical hardware APIs, remote signal controls, or live CCTV connections are implemented. Offline replay returns advisory output and no actuations.
