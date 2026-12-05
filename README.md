@@ -1,370 +1,301 @@
 <div align="center">
 
-```
-███████╗██╗      ██████╗ ██╗    ██╗███████╗██╗   ██╗███╗   ██╗ ██████╗     █████╗ ██╗
-██╔════╝██║     ██╔═══██╗██║    ██║██╔════╝╚██╗ ██╔╝████╗  ██║██╔════╝    ██╔══██╗██║
-█████╗  ██║     ██║   ██║██║ █╗ ██║███████╗ ╚████╔╝ ██╔██╗ ██║██║         ███████║██║
-██╔══╝  ██║     ██║   ██║██║███╗██║╚════██║  ╚██╔╝  ██║╚██╗██║██║         ██╔══██║██║
-██║     ███████╗╚██████╔╝╚███╔███╔╝███████║   ██║   ██║ ╚████║╚██████╗    ██║  ██║██║
-╚═╝     ╚══════╝ ╚═════╝  ╚══╝╚══╝ ╚══════╝   ╚═╝   ╚═╝  ╚═══╝ ╚═════╝   ╚═╝  ╚═╝╚═╝
-```
+<img src="assets/readme/hero.png" alt="FlowSync AI 2.0 — adaptive traffic intelligence, independent safety constraints, measurable evidence" width="100%" />
 
-# FlowSync AI
-### *Smart Adaptive Traffic Signal Management System*
+# FlowSync AI 2.0
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-FF6B35?style=flat-square)](https://ultralytics.com)
-[![PPO](https://img.shields.io/badge/RL-PPO%20Multi--Agent-9B59B6?style=flat-square)](https://stable-baselines3.readthedocs.io)
-[![SUMO](https://img.shields.io/badge/Simulation-SUMO%201.26-2ECC71?style=flat-square)](https://sumo.dlr.de)
-[![Flask](https://img.shields.io/badge/Dashboard-Flask-000000?style=flat-square&logo=flask)](https://flask.palletsprojects.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+**Simulation-first urban traffic intelligence & decision-support research platform**
 
-> **"Every red light is a decision. We made that decision intelligent."**
+*Observe traffic. Propose decisions. Enforce constraints. Measure outcomes.*
 
-*Built at UHack 4.0 — replacing dumb timers with a fully AI-driven perception-to-signal pipeline.*
+![Release 2.0.0rc1](https://img.shields.io/badge/release-2.0.0rc1-D7261E?style=flat-square)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Core dependencies zero](https://img.shields.io/badge/core_dependencies-0-0B7A75?style=flat-square)
+![Local simulation only](https://img.shields.io/badge/mode-simulation_only-FF9F1C?style=flat-square)
+![RC1 test log 20 passed](https://img.shields.io/badge/RC1_test_log-20_passed-16a34a?style=flat-square)
+[![Original MIT license](https://img.shields.io/badge/original_code-MIT-64748b?style=flat-square)](LICENSE)
+
+[Quickstart](#quickstart) · [Command center](#flowsync-command) · [Architecture](#system-architecture) · [Research](#experimental-evaluation) · [Verification](#verification--resilience) · [Release status](#release-boundary)
 
 </div>
 
----
+> [!IMPORTANT]
+> **Research software candidate — not certified traffic infrastructure.** The current implementation operates in synthetic simulation and offline advisory replay only. It neither connects to nor actuates physical traffic signals. All numerical performance results on this page are synthetic or local compute measurements, not real-world traffic outcomes.
 
-## The Problem
+## Why FlowSync exists
 
-In India, an ambulance arrives **8 minutes late** on average. Fixed-timer traffic signals waste over **500 crore person-hours annually** — not because the infrastructure doesn't exist, but because the intelligence doesn't.
+Fixed schedules cannot always respond effectively to changing demand, heterogeneous vehicle mixes, downstream congestion and emergency vehicles. FlowSync began as a camera-to-decision hackathon prototype at **UHack 4.0**. The 2.0 release consolidates that foundation into a modular research system that can compare decision policies on repeatable traffic scenarios, inspect the reasons for modeled transitions and retain evidence of failures as well as successes.
 
-A green light running for 90 seconds with 2 cars while 15 vehicles queue on the perpendicular road is not a traffic system. It's a timer with a paint job.
+The guiding principle is deliberately simple: **a policy proposes; an independent modeled clearance boundary decides whether a transition can occur.** A learned policy earns its place by measured performance, not by being more complex.
 
-**FlowSync AI** replaces that timer with a real-time perception-decision-control loop.
+<img src="assets/readme/evidence.png" alt="RC1 evidence: 360 synthetic benchmark runs, 20 passing tests, seven original checkpoints preserved and zero modeled transition violations in the benchmark set" width="100%" />
 
----
+| System | Purpose | RC1 implementation |
+| :--- | :--- | :--- |
+| **FlowSync Engine** | Traffic state, decision policies and modeled constraints | Four linked synthetic intersections, five deterministic policies and a research-only learned policy |
+| **FlowSync Command** | Local decision-support visualization | Read-only network state, lane queues, transition evidence and benchmark explorer |
+| **FlowSync Research** | Repeatable experimental evaluation | Paired runs, raw results, exploratory PPO training, confidence intervals and integrity manifests |
 
-## System Architecture
+## Quickstart
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        FlowSync AI Pipeline                         │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│   Camera / SUMO Simulation                                          │
-│          │                                                          │
-│          ▼                                                          │
-│   ┌─────────────────┐                                               │
-│   │   YOLOv8 Vision │  ← dual-model: general + emergency           │
-│   │  (yolo_detector)│    area-based density (not headcount)        │
-│   └────────┬────────┘                                               │
-│            │  traffic_data.json  (every 10 frames)                 │
-│            ▼                                                        │
-│   ┌─────────────────┐                                               │
-│   │  main.py bridge │  ← format conversion + RL dispatch           │
-│   └────────┬────────┘                                               │
-│            │                                                        │
-│            ▼                                                        │
-│   ┌─────────────────┐                                               │
-│   │  rl_model.py    │  ← Multi-Agent PPO (4 agents)                │
-│   │  PPO Inference  │    emergency override hardcoded               │
-│   └────────┬────────┘                                               │
-│            │                                                        │
-│            ▼                                                        │
-│   ┌─────────────────┐    ┌──────────────────────────────┐          │
-│   │  Flask Dashboard│    │   SUMO TraCI Signal Control   │          │
-│   │  (port 5000)    │    │   traci.trafficlight.setPhase │          │
-│   └─────────────────┘    └──────────────────────────────┘          │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+Requires **Python 3.11+**. The core uses the Python standard library; optional vision, learning and SUMO tooling have separate dependencies. RC1 evidence was collected on Python 3.13.5 / Linux.
 
----
-
-## Key Innovations
-
-### 1. Area-Based Density (Not Headcount)
-
-Standard systems count vehicles. We measure **physical road space occupied** using IRC (Indian Roads Congress) standard vehicle dimensions.
-
-| Vehicle | Real Area | PCU Weight |
-|---------|-----------|-----------|
-| Motorcycle / Bike | 1.6 m² | 0.75 |
-| Auto-Rickshaw | 4.5 m² | 0.75 |
-| Car | 9.0 m² | 1.0 |
-| Truck | 22.5 m² | 3.0 |
-| Bus | 30.0 m² | 3.5 |
-| Ambulance | 10.5 m² | 5.0 (priority) |
-
-**Why it matters:** 10 motorcycles and 10 cars both "count" as 10. But 10 cars occupy **5.6×** more road space. FlowSync AI knows the difference.
-
----
-
-### 2. Multi-Agent PPO Reinforcement Learning
-
-Four independent PPO agents — one per intersection — coordinate via neighbour pressure messaging to create emergent green waves.
-
-```
-State Vector (10-dim per agent):
-  [q_N, q_S, q_E, q_W,     # normalized queue per direction
-   phase,                    # current signal phase
-   phase_timer,              # time in current phase
-   ambulance_flag,           # emergency override signal
-   nb_pressure_0,            # neighbour 1 queue pressure
-   nb_pressure_1,            # neighbour 2 queue pressure
-   nb_pressure_2]            # neighbour 3 queue pressure
-
-Action Space: Discrete(2)
-  0 → NS-GREEN
-  1 → EW-GREEN
-
-Reward Function:
-  r = -(total_queue / MAX_Q)
-    - 0.3 if wrong phase for dominant direction
-    + 0.5 if ambulance override active
-    + 0.2 if local queue cleared while neighbours are busy
-```
-
----
-
-### 3. Dual-Model Emergency Detection
-
-Two YOLOv8 models run in parallel on every frame:
-
-- **Model 1** (`yolov8n.pt`) — General traffic: car, truck, bus, motorcycle, person
-- **Model 2** (`best.pt`) — Emergency vehicles: Indian ambulance dataset, fine-tuned with transfer learning, 78.2% mAP@50
-
-Emergency confirmation requires **3 consecutive frames** to eliminate false positives. When confirmed, the RL pipeline is bypassed entirely — emergency lane gets immediate green. Safety is not left to a probabilistic model.
-
----
-
-### 4. SUMO Traffic Simulation (TraCI Integration)
-
-Before connecting to a physical camera, the full system was validated inside **SUMO (Simulation of Urban MObility)** — a 3×3 grid network with probabilistic traffic flows.
-
-```python
-# TraCI real-time data extraction
-vehicles    = traci.lane.getLastStepVehicleNumber("A1B1_0")
-waiting     = traci.lane.getWaitingTime("A1B1_0")
-queue       = traci.lane.getLastStepHaltingNumber("A1B1_0")
-avg_speed   = traci.lane.getLastStepMeanSpeed("A1B1_0")
-veh_type    = traci.vehicle.getTypeID(veh_id)  # for PCU scoring
-```
-
-The simulation uses **unequal probabilistic flows** (0.6 / 0.3 / 0.2 / 0.1) to generate realistic traffic imbalance — the exact scenario where adaptive signals outperform fixed timers.
-
----
-
-## Project Structure
-
-```
-FlowsSync_SIM/
-│
-├── yolo_detector.py        # Vision layer — dual YOLO, area density, emergency
-├── vehicle_counter.py      # SUMO TraCI interface — PCU scoring, metrics
-├── rl_model.py             # PPO inference module — emergency override, fallback
-├── main.py                 # Integration bridge — YOLO → RL → decision loop
-├── dashboard.py            # Flask live dashboard — density, history, signals
-│
-├── ma_logs/
-│   ├── agent_NW.zip        # Trained PPO agent — NW intersection
-│   ├── agent_NE.zip        # Trained PPO agent — NE intersection
-│   ├── agent_SW.zip        # Trained PPO agent — SW intersection
-│   └── agent_SE.zip        # Trained PPO agent — SE intersection
-│
-├── network.net.xml         # SUMO 3×3 grid road network
-├── routes.rou.xml          # Probabilistic vehicle flows (end=300s)
-├── run.sumocfg             # SUMO simulation config
-│
-├── best.pt                 # Fine-tuned emergency vehicle model
-├── yolov8n.pt              # General traffic detection model
-│
-└── traffic_data.json       # Live state bridge (YOLO → RL)
-```
-
----
-
-## Setup & Installation
-
-### Prerequisites
+From the extracted `FlowSync-AI/` repository root:
 
 ```bash
-# Python 3.11 (required — SB3 not yet compatible with 3.12+)
-python --version  # must be 3.11.x
-
-# SUMO 1.26+ (for simulation module)
-sumo --version
-
-# CUDA-enabled PyTorch (RTX recommended)
-nvidia-smi
+python -m flowsync serve
 ```
 
-### Install Dependencies
+Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)**. Stop with `Ctrl+C`. No external service, API key or model download is needed for the synthetic demo.
 
 ```bash
-# Create virtual environment
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Linux/Mac
+# Emergency-demand scenario
+python -m flowsync serve --scenario emergency --ticks 300
 
-# Core dependencies
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-pip install ultralytics opencv-python flask stable-baselines3
+# Inspect synthetic run results in the terminal
+python -m flowsync demo --scenario mixed --policy actuated --ticks 300
 
-# SUMO Python bindings
-pip install traci
+# Sensor-confidence fault scenario
+python -m flowsync demo --scenario sensor_loss --policy pressure
 
-# Verify GPU
-python -c "import torch; print(torch.cuda.is_available())"
-# Expected: True
+# Offline advisory replay (separate controller; no actuation)
+python -m flowsync replay configs/example-replay.jsonl
+
+# Regression suite
+python -m unittest discover -s tests -v
 ```
 
-### Set SUMO Environment
+Scenario names: `balanced`, `mixed`, `surge`, `blocked`, `emergency`, `sensor_loss`.
 
-```powershell
-# Windows PowerShell
-$env:SUMO_HOME = "C:\Program Files (x86)\Eclipse\Sumo"
+CLI policy names: `fixed`, `actuated`, `count`, `weighted`, `pressure`. The learned policy is evaluated via the research benchmark, not exposed as a CLI demo default.
 
-# Linux / Mac
-export SUMO_HOME=/usr/share/sumo
-```
+## FlowSync Command
 
----
+The command center provides a single local view of network state, queue pressure, candidate decisions, modeled phases and historical transition evidence. The benchmark explorer exposes completed and unfinished trips, mean queue integral and differences relative to the actuated baseline.
 
-## Running the System
+<p align="center">
+  <img src="assets/readme/command-center.png" alt="Original FlowSync RC1 command center rendering from an actual synthetic emergency-scenario snapshot" width="100%" />
+</p>
 
-### Full Pipeline (3 terminals)
+*Dashboard capture: original RC1 HTML/CSS/JavaScript rendered in Chromium using a recorded simulator snapshot (tick 79) and actual benchmark JSON. This is an offline browser render, not a live traffic feed or a redesigned product mockup. See [capture provenance](assets/readme/capture-provenance.json).*
+
+<details>
+<summary><b>Mobile viewport capture</b></summary>
+<br />
+<img src="assets/readme/command-mobile.png" width="390" alt="Original console rendered at a mobile viewport using the same recorded data" />
+</details>
+
+### Local API
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Worker health and run completion |
+| `GET` | `/api/v1/state` | Current synthetic network snapshot and transition evidence |
+| `GET` | `/api/v1/benchmarks` | Available benchmark summaries |
+| `GET` | `/` | Read-only command center |
 
 ```bash
-# Terminal 1 — Vision layer
-python yolo_detector.py
-
-# Terminal 2 — RL decision loop
-python main.py
-
-# Terminal 3 — Live dashboard
-python dashboard.py
-# Opens http://127.0.0.1:5000 automatically
+curl http://127.0.0.1:8080/health
+curl http://127.0.0.1:8080/api/v1/state
 ```
 
-### SUMO Simulation Only
+The server binds to loopback, limits concurrent request handling, provides fixed routes and security headers, and rejects write methods. It is a **local development console**, not a hardened Internet-facing service. See [threat model](docs/THREAT_MODEL.md) and [operations](docs/OPERATIONS.md).
+
+## System architecture
+
+<img src="assets/readme/architecture.svg" alt="Two isolated execution paths: synthetic network and read-only offline replay, each applying policy proposals and modeled clearance constraints" width="100%" />
+
+### Engine internals
+
+| Component | Role |
+| :--- | :--- |
+| [`engine.py`](flowsync/engine.py) | Typed observation and phase contracts, policy proposals, deterministic transition controller, freshness checks |
+| [`network.py`](flowsync/network.py) | Seeded heterogeneous demand, finite internal lane capacity, downstream transfers, boundary queues, conservation checks |
+| [`perception.py`](flowsync/perception.py) | ROI assignment, duplicate fusion and greedy IoU tracking foundation |
+| [`replay.py`](flowsync/replay.py) | Independent offline advisory processing |
+| [`learning.py`](flowsync/learning.py) / [`train.py`](flowsync/train.py) | Versioned 14-feature policy inference and exploratory shared-parameter PPO training |
+| [`benchmark.py`](flowsync/benchmark.py) | Paired synthetic evaluation and summary generation |
+| [`server.py`](flowsync/server.py) | Local read-only snapshots, evidence and benchmark endpoints |
+
+The 2×2 linked network models straight movements across four nodes. Lane directions refer to **direction of travel**, not camera strips. Vehicle transfers respect finite downstream capacity. Unadmitted arrivals remain in boundary queues and are included in the queue integral. A conservation assertion checks that arrived vehicles equal completed plus remaining vehicles at every step.
+
+The PCU-style vehicle weights are illustrative, not verified standards compliance. The offline perception adapter estimates visible presence rather than calibrated road occupancy, queue length or speed. See [architecture decisions](docs/ARCHITECTURE.md).
+
+### Deterministic modeled safety boundary
+
+<img src="assets/readme/safety-boundary.svg" alt="Conceptual decision sequence: all-red startup, candidate proposal, validity checks, clearance and simulated phase transition" width="100%" />
+
+- Independent clearance state machine per intersection; policies cannot directly set a simulated phase.
+- Startup all-red, modeled minimum/maximum green, yellow and all-red clearance states.
+- Stale, malformed or low-confidence observations trigger modeled fallback behavior.
+- Emergency candidates are considered through the same constraints; they do not bypass clearance.
+- Conflicting emergency candidates and policy failures are explicitly handled.
+
+The simplified controller does **not** model pedestrian clearance, protected turns or approved field timing requirements. Its invariants are not a substitute for a certified traffic-engineering safety case. Read the [draft safety case](docs/SAFETY_CASE_DRAFT.md).
+
+## Experimental evaluation
+
+### Evaluation protocol
+
+| Parameter | RC1 experiment |
+| :--- | :--- |
+| Environment | Four-node linked synthetic queue model |
+| Scenarios | Balanced, mixed, surge, blocked, emergency, sensor loss |
+| Policies | Fixed-time, actuated, count-based, weighted, downstream pressure, learned PPO |
+| Held-out seeds | 1000–1009, shared across policies |
+| Horizon | 240 ticks per run |
+| Total | 6 scenarios × 6 policies × 10 seeds = **360 runs** |
+| Primary metric | Queue vehicle-ticks (includes unfinished backlog) |
+| Secondary metrics | Completed/unfinished trips, queue peaks, emergency metrics, spillback and modeled transition violations |
+
+### Mixed-traffic results
+
+<img src="assets/readme/mixed-benchmark.svg" alt="Mixed-traffic synthetic queue integrals for six policies; actuated has the lowest mean and learned PPO the highest" width="100%" />
+
+| Policy | Completed trips ↑ | Unfinished trips ↓ | Queue vehicle-ticks ↓ |
+| :--- | ---: | ---: | ---: |
+| **Actuated** | **581.3** | **163.2** | **21,509.5** |
+| Fixed-time | 543.0 | 201.5 | 24,379.5 |
+| Count-based | 570.9 | 173.6 | 25,013.3 |
+| Weighted | 561.2 | 183.3 | 26,580.4 |
+| Downstream pressure | 542.3 | 202.2 | 28,040.0 |
+| Trained PPO | 321.0 | 423.5 | 49,868.1 |
+
+*Mean over ten paired held-out synthetic seeds. Values are not physical vehicles per hour or seconds of road delay.*
+
+Compared with fixed-time in this scenario, actuated has **11.77% lower mean queue integral** and **7.05% more mean completed trips**. These are descriptive differences in this simulator, not deployment impact estimates.
+
+### Cross-scenario comparison
+
+<img src="assets/readme/scenario-matrix.svg" alt="Six by six scenario-policy matrix of synthetic queue integrals, with lowest scenario values outlined" width="100%" />
+
+**Actuated achieves the lowest mean queue integral in five of six scenarios.** Fixed-time wins balanced demand. The learned PPO policy does not outperform the actuated baseline; it remains research-only. This negative result is retained as evidence, not hidden behind a best-case comparison.
+
+### Learning experiment
+
+The new shared-parameter PPO experiment uses a common feature contract and four simulated nodes. It was trained for 24 episodes; its inference artifact stores JSON weights rather than an executable Python checkpoint. This is exploratory learning, not a validated full multi-agent coordination algorithm.
 
 ```bash
-# Run simulation with TraCI vehicle counting
-python vehicle_counter.py
-# Opens SUMO GUI with real-time lane density extraction
+# Optional: PyTorch is required for training
+python -m flowsync.train
+
+# Re-evaluate the recorded actor against deterministic baselines
+python -m flowsync.benchmark --model research/models/shared-ppo.json
 ```
 
-### RL Inference Test
+Training and evaluation seeds are recorded separately. The original four PPO checkpoints and three YOLO checkpoints are preserved as historical assets; compatibility, accuracy and redistribution rights are not established by preservation alone.
 
-```bash
-python rl_model.py
-# Runs with test state vectors
-# Expected output: Source: PPO (not rule-based)
+### Evidence ledger
+
+| Artifact | What it supports |
+| :--- | :--- |
+| [Raw benchmark runs](research/linked/runs.csv) | All 360 per-run records |
+| [Benchmark summaries](research/linked/summary.json) | Scenario/policy means and exploratory paired bootstrap intervals |
+| [Training trace](research/models/shared-ppo.training.json) | 24 training episodes |
+| [Learned actor](research/models/shared-ppo.json) | Feature contract and JSON weights |
+| [Environment](research/environment.json) | Python, platform and training environment |
+| [Research draft](docs/RESEARCH-DRAFT.md) | Method, findings and limitations |
+| [Claims register](docs/CLAIMS-REGISTER.md) | Boundaries between historical claims and measured evidence |
+
+Fixed horizons, no warm-up/cool-down, no pedestrian/turn/emission modeling, censored completed-trip measures and exploratory confidence intervals constrain interpretation. No multiplicity correction or independent reproduction has been established.
+
+## Verification & resilience
+
+<img src="assets/readme/coverage.svg" alt="Coverage.py results: engine 98 percent, simulator 99 percent, model adapter 100 percent, perception 96 percent, replay 86 percent, HTTP server 80 percent, whole package 67 percent" width="100%" />
+
+| Validation artifact | Recorded RC1 result |
+| :--- | :--- |
+| Automated unit and integration suite | **20/20 passed** |
+| Original archive integrity | **22/22 entries matched** |
+| Original model checkpoints | **7/7 retained** |
+| Modeled transition violations across benchmark set | **0 observed** |
+| Full-package combined coverage.py result | **67%** |
+
+Tests include phase transitions, emergency clearance, contradictory candidates, invalid/stale input, clock handling, randomized invariants, deterministic demand, conservation, replay, perception foundation, model validation, HTTP constraints and SUMO input/mapping logic.
+
+### Local compute profile
+
+| Metric | 10,000-tick synthetic compute run |
+| :--- | ---: |
+| Elapsed | 0.828 s |
+| Median step | 0.081 ms |
+| P95 step | 0.098 ms |
+| P99 step | 0.111 ms |
+| Remaining trips | 12,809 |
+
+The surge stress run retained substantial backlog; a fast compute step is not equivalent to successful congestion clearance. These are local simulator measurements, **not camera-to-decision latency, API latency or an endurance test of a deployed service**.
+
+[Raw test log](research/test-log.txt) · [Coverage report](research/coverage.txt) · [Stress-run JSON](research/soak.json) · [Source manifest](docs/SOURCE-MANIFEST.sha256)
+
+## Optional integrations
+
+| Integration | Local command / requirement | Validation status |
+| :--- | :--- | :--- |
+| SUMO input generation | `python -m flowsync.sumo_tools --size 2 --out configs/sumo/grid2 --build` | Input/mapping tests; `netconvert` required for actual conversion |
+| SUMO smoke adapter | `python -m flowsync.sumo_runner --help` | Actual SUMO/TraCI execution unverified |
+| Offline video | `python -m flowsync.vision_video --help` | OpenCV + Ultralytics, trusted model, local video and explicit ROI configuration required |
+| PPO training | `python -m flowsync.train` | Exploratory training executed with CPU PyTorch |
+| Docker | `docker build -t flowsync-local .` | Dockerfile supplied; build not verified |
+| CI | [Workflow](.github/workflows/ci.yml) | Supplied; remote execution not verified |
+
+For Docker networking and loopback constraints see [deployment](docs/DEPLOYMENT.md). Do not expose the development console to public ingress. Model files requiring deserialization must be trusted, integrity-checked and explicitly opted into; review their licenses first.
+
+## Repository layout
+
+```text
+FlowSync-AI/
+├── flowsync/                  # Canonical runtime; no legacy imports
+│   ├── engine.py              # Modeled clearance boundary and policies
+│   ├── network.py             # Linked synthetic simulator
+│   ├── perception.py          # ROI, fusion, IoU tracking
+│   ├── replay.py              # Offline advisory execution
+│   ├── learning.py            # JSON policy adapter
+│   ├── train.py               # Exploratory PPO
+│   ├── benchmark.py           # Research harness
+│   ├── sumo_tools.py          # Generated network tooling
+│   ├── sumo_runner.py         # Optional smoke adapter
+│   ├── vision_video.py        # Optional offline vision adapter
+│   ├── server.py              # Local read-only HTTP service
+│   └── web/                   # Command center
+├── configs/                   # SUMO inputs and replay fixture
+├── schemas/                   # Versioned observation schema
+├── tests/                     # Regression suite
+├── research/                  # Raw results, model artifacts and logs
+├── docs/                      # Architecture, risks and release gates
+├── legacy/                    # Historical sources and checkpoints
+├── assets/readme/             # Documentation artwork and captures
+├── .github/workflows/         # CI configuration
+├── Dockerfile
+├── pyproject.toml
+└── README.md
 ```
 
----
+## Release boundary
 
-## Dashboard Features
+| Area | Status in RC1 |
+| :--- | :--- |
+| Source preservation and canonical package | **Verified within supplied archive** |
+| Linked simulator and modeled phase constraints | **Tested within synthetic scope** |
+| Local read-only console and replay | **Implemented; regression-tested** |
+| Experimental benchmark and PPO artifacts | **Executed; exploratory** |
+| Real YOLO/traffic footage validation | **Pending** |
+| Actual SUMO/TraCI benchmark | **Blocked in RC1 environment** |
+| Pedestrian and turning movements; calibrated occupancy | **Not implemented / validated** |
+| Public service authentication and independent security review | **Pending** |
+| Field trials, certified safety case and commercial approval | **Not established** |
 
-| Panel | What It Shows |
-|-------|--------------|
-| **Lane Density** | Real-time area-based density bars per lane. Highest density lane highlighted in green — receives signal priority. |
-| **Signal & Emergency** | Current signal decision (NS-GREEN / EW-GREEN), RL source (PPO / emergency-override), ambulance alert with lane identification. |
-| **Density Over Time** | Historical density graph for all 4 lanes — last 200 decisions. Reveals traffic patterns over time. |
-| **RL Decision History** | Timestamped log of every PPO decision — signal, source, emergency status, lane. Full audit trail. |
+The next engineering milestones are actual SUMO experiments, calibrated real-video holdouts, improved perception and movement models, systematic ablations, security hardening and independent review. These are **future validation gates**, not shipped functionality. Full details: [release acceptance gates](docs/RELEASE-STATUS.md).
 
----
+## Attribution, licensing & responsible use
 
-## Model Training
+FlowSync originated as a **Team FlowSync** project at UHack 4.0. The original research brief and prototype assets inform this release. RC1 retains original source attribution and the [original MIT license](LICENSE); that license does not automatically grant redistribution or commercial rights over third-party weights, datasets, model frameworks or confidential team materials. Review the release-status rights section before a public upload. Keep private or remove third-party artifacts from a public distribution unless redistribution is authorized.
 
-### YOLO Emergency Model
-
-```python
-from ultralytics import YOLO
-
-model = YOLO("yolov8n.pt")  # pretrained backbone
-model.train(
-    data="dataset.yaml",    # Indian ambulance dataset (Roboflow)
-    epochs=50,
-    imgsz=640,
-    device="cuda",
-    batch=16,
-    augment=True,
-    lr0=0.001,
-    mosaic=1.0,
-    freeze=10,              # transfer learning — backbone frozen
-)
-# Results: mAP@50 = 78.2%, Precision = 78.7%, Recall = 72.6%
-```
-
-### Multi-Agent PPO Training
-
-Training is handled in `MultiAgent_Traffic_Management.ipynb`.
-
-```
-Architecture:  4× PPO (stable-baselines3)
-Environment:   SingleIntersectionEnv (Gymnasium)
-Observation:   10-dimensional per agent
-Action:        Discrete(2) — NS or EW green
-Reward:        -queue_pressure + ambulance_bonus + coordination_bonus
-Coordination:  Neighbour pressure broadcasting (adjacency graph)
-Training time: ~6 iterations on Colab T4 GPU
-Saved models:  ./ma_logs/agent_{NW,NE,SW,SE}.zip
-```
-
----
-
-## Limitations & Honest Assessment
-
-This is a research prototype, not a production deployment. Known limitations:
-
-| Limitation | Current State | Planned Fix |
-|-----------|---------------|-------------|
-| Ambulance detection accuracy | 78.2% mAP@50 | Larger Indian-specific dataset, more epochs |
-| Night / low-light detection | Not tested | IR camera support, night-augmented training |
-| Fire brigade / police vehicle | Partially detected | Dedicated multi-class emergency dataset |
-| Camera calibration | Fixed lane zones | Perspective transform + reference point calibration |
-| Multi-intersection demo | Single junction | V2X integration, city-wide deployment |
-| Occlusion handling | Limited | Tracking (DeepSORT), multi-camera fusion |
-
----
-
-## Future Roadmap
-
-```
-Phase 2  →  GPS + acoustic siren fusion for early ambulance detection
-Phase 3  →  Jetson Nano edge deployment (real CCTV integration)
-Phase 4  →  City-wide signal coordination (V2X protocol)
-Phase 5  →  Pedestrian priority + crossing time estimation
-Phase 6  →  Incident detection (sudden queue spike + zero speed)
-Phase 7  →  Time-of-day adaptive thresholds (peak hour learning)
-```
-
----
-
-## Technical Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Computer Vision | YOLOv8n (Ultralytics 8.4.22) |
-| Reinforcement Learning | PPO (Stable-Baselines3) |
-| Simulation | SUMO 1.26 + TraCI API |
-| Backend | Flask 3.x |
-| Frontend | Vanilla JS + Chart.js |
-| Video Stream | MJPEG over HTTP |
-| GPU | NVIDIA RTX 2050 (CUDA 12.5) |
-| Training | Google Colab T4 |
-
----
-
-## References
-
-- Ultralytics YOLOv8 — [ultralytics.com](https://ultralytics.com)
-- Stable Baselines3 PPO — [stable-baselines3.readthedocs.io](https://stable-baselines3.readthedocs.io)
-- SUMO Traffic Simulator — [sumo.dlr.de](https://sumo.dlr.de)
-- Indian Roads Congress (IRC) — Vehicle dimension standards
-- Roboflow Universe — Indian ambulance detection dataset
-
----
+For reproducible research, report the exact release, policy, seed set, scenario, horizon and measured limitations. Do not use experimental results as claims of saved lives, real-world emissions reduction or approved field operation.
 
 <div align="center">
+  <img src="assets/readme/logo.svg" width="72" alt="FlowSync logo" />
 
-**Built with unreasonable commitment during UHack 4.0**
+  **FlowSync AI** · Engine / Command / Research
 
-*From pixels to saved lives — one intersection at a time.*
-
+  *Intelligence must earn trust through evidence.*
 </div>
