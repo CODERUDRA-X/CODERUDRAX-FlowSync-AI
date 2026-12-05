@@ -285,6 +285,16 @@ FlowSync-AI/
 
 ## Release boundary
 
+
+> [!NOTE]
+> **Research & Deployment Status**
+>
+> FlowSync AI is an experimental urban traffic intelligence
+> platform built for research, simulation and safety-constrained
+> decision support. Benchmark results are simulation-based.
+> Physical traffic-signal actuation is outside the current
+> deployment scope.
+
 | Area | Status in RC1 |
 | :--- | :--- |
 | Source preservation and canonical package | **Verified within supplied archive** |
