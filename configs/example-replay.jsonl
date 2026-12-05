@@ -1,0 +1,3 @@
+{"schema":"flowsync.state.v2","node":"camera0","tick":0,"queues":[2,3,4,5],"pcu":[2,3,4,5],"downstream":[0,0,0,0],"emergency":[false,false,false,false],"confidence":1,"source":"REPLAY"}
+{"schema":"flowsync.state.v2","node":"camera0","tick":1,"queues":[2,3,5,5],"pcu":[2,3,5,5],"downstream":[0,0,0,0],"emergency":[false,false,false,false],"confidence":1,"source":"REPLAY"}
+{"schema":"flowsync.state.v2","node":"camera0","tick":2,"queues":[2,3,6,5],"pcu":[2,3,6,5],"downstream":[0,0,0,0],"emergency":[false,false,true,false],"confidence":0.95,"source":"REPLAY"}
