@@ -1,0 +1,170 @@
+[
+  {
+    "episode": 0,
+    "samples": 341,
+    "queue_vehicle_ticks": 7729,
+    "completed": 280,
+    "remaining": 73
+  },
+  {
+    "episode": 1,
+    "samples": 347,
+    "queue_vehicle_ticks": 21193,
+    "completed": 268,
+    "remaining": 252
+  },
+  {
+    "episode": 2,
+    "samples": 345,
+    "queue_vehicle_ticks": 32375,
+    "completed": 289,
+    "remaining": 370
+  },
+  {
+    "episode": 3,
+    "samples": 349,
+    "queue_vehicle_ticks": 19623,
+    "completed": 268,
+    "remaining": 237
+  },
+  {
+    "episode": 4,
+    "samples": 340,
+    "queue_vehicle_ticks": 6915,
+    "completed": 274,
+    "remaining": 61
+  },
+  {
+    "episode": 5,
+    "samples": 357,
+    "queue_vehicle_ticks": 18472,
+    "completed": 271,
+    "remaining": 235
+  },
+  {
+    "episode": 6,
+    "samples": 343,
+    "queue_vehicle_ticks": 31377,
+    "completed": 288,
+    "remaining": 349
+  },
+  {
+    "episode": 7,
+    "samples": 342,
+    "queue_vehicle_ticks": 21475,
+    "completed": 260,
+    "remaining": 259
+  },
+  {
+    "episode": 8,
+    "samples": 351,
+    "queue_vehicle_ticks": 8948,
+    "completed": 279,
+    "remaining": 75
+  },
+  {
+    "episode": 9,
+    "samples": 353,
+    "queue_vehicle_ticks": 19714,
+    "completed": 296,
+    "remaining": 208
+  },
+  {
+    "episode": 10,
+    "samples": 345,
+    "queue_vehicle_ticks": 33073,
+    "completed": 291,
+    "remaining": 387
+  },
+  {
+    "episode": 11,
+    "samples": 338,
+    "queue_vehicle_ticks": 18964,
+    "completed": 273,
+    "remaining": 216
+  },
+  {
+    "episode": 12,
+    "samples": 344,
+    "queue_vehicle_ticks": 8100,
+    "completed": 297,
+    "remaining": 75
+  },
+  {
+    "episode": 13,
+    "samples": 354,
+    "queue_vehicle_ticks": 17873,
+    "completed": 286,
+    "remaining": 222
+  },
+  {
+    "episode": 14,
+    "samples": 343,
+    "queue_vehicle_ticks": 29789,
+    "completed": 297,
+    "remaining": 358
+  },
+  {
+    "episode": 15,
+    "samples": 351,
+    "queue_vehicle_ticks": 20009,
+    "completed": 252,
+    "remaining": 241
+  },
+  {
+    "episode": 16,
+    "samples": 339,
+    "queue_vehicle_ticks": 8576,
+    "completed": 286,
+    "remaining": 92
+  },
+  {
+    "episode": 17,
+    "samples": 343,
+    "queue_vehicle_ticks": 17580,
+    "completed": 295,
+    "remaining": 190
+  },
+  {
+    "episode": 18,
+    "samples": 345,
+    "queue_vehicle_ticks": 31387,
+    "completed": 291,
+    "remaining": 359
+  },
+  {
+    "episode": 19,
+    "samples": 346,
+    "queue_vehicle_ticks": 19589,
+    "completed": 273,
+    "remaining": 212
+  },
+  {
+    "episode": 20,
+    "samples": 339,
+    "queue_vehicle_ticks": 7884,
+    "completed": 277,
+    "remaining": 73
+  },
+  {
+    "episode": 21,
+    "samples": 357,
+    "queue_vehicle_ticks": 20270,
+    "completed": 286,
+    "remaining": 225
+  },
+  {
+    "episode": 22,
+    "samples": 351,
+    "queue_vehicle_ticks": 32494,
+    "completed": 291,
+    "remaining": 385
+  },
+  {
+    "episode": 23,
+    "samples": 346,
+    "queue_vehicle_ticks": 21751,
+    "completed": 251,
+    "remaining": 246
+  }
+]
