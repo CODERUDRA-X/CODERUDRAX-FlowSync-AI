@@ -19,7 +19,9 @@
 
 </div>
 
-## Multi-Agent Reinforcement Learning in Action
+<div align="center">
+  <img src="https://img.shields.io/badge/MULTI--AGENT_REINFORCEMENT_LEARNING-IN_ACTION-7B2CBF?style=for-the-badge&logo=python&logoColor=white&labelColor=24113D" alt="Multi-Agent Reinforcement Learning in Action" />
+</div>
 
 <p align="center">
   <img src="https://github.com/CODERUDRA-X/CODERUDRAX-FlowSync-AI/blob/main/assets/VID-20260316-WA0057-ezgif.com-video-to-gif-converter.gif" alt="FlowSync AI Simulation" width="100%" />
