@@ -1,0 +1,20 @@
+3<?xml version='1.0' encoding='utf-8'?>
+<routes>
+  <vType id="car" length="5" maxSpeed="10" />
+  <route id="r0" edges="n0_1__n1_1 n1_1__n2_1 n2_1__n3_1" />
+  <flow id="f0" route="r0" type="car" begin="0" end="300" period="5" />
+  <route id="r1" edges="n0_2__n1_2 n1_2__n2_2 n2_2__n3_2" />
+  <flow id="f1" route="r1" type="car" begin="0" end="300" period="5" />
+  <route id="r2" edges="n1_0__n1_1 n1_1__n1_2 n1_2__n1_3" />
+  <flow id="f2" route="r2" type="car" begin="0" end="300" period="5" />
+  <route id="r3" edges="n1_3__n1_2 n1_2__n1_1 n1_1__n1_0" />
+  <flow id="f3" route="r3" type="car" begin="0" end="300" period="5" />
+  <route id="r4" edges="n2_0__n2_1 n2_1__n2_2 n2_2__n2_3" />
+  <flow id="f4" route="r4" type="car" begin="0" end="300" period="5" />
+  <route id="r5" edges="n2_3__n2_2 n2_2__n2_1 n2_1__n2_0" />
+  <flow id="f5" route="r5" type="car" begin="0" end="300" period="5" />
+  <route id="r6" edges="n3_1__n2_1 n2_1__n1_1 n1_1__n0_1" />
+  <flow id="f6" route="r6" type="car" begin="0" end="300" period="5" />
+  <route id="r7" edges="n3_2__n2_2 n2_2__n1_2 n1_2__n0_2" />
+  <flow id="f7" route="r7" type="car" begin="0" end="300" period="5" />
+</routes>
