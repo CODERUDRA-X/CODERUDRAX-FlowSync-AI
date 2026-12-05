@@ -1,0 +1,24 @@
+[
+  {
+    "evidence": "synthetic_toy_only",
+    "seed": 42,
+    "ticks": 300,
+    "policy": "fixed",
+    "arrived": 515,
+    "departed": 374,
+    "remaining": 141,
+    "queue_vehicle_ticks": 21634,
+    "peak_queued": 141
+  },
+  {
+    "evidence": "synthetic_toy_only",
+    "seed": 42,
+    "ticks": 300,
+    "policy": "adaptive",
+    "arrived": 515,
+    "departed": 397,
+    "remaining": 118,
+    "queue_vehicle_ticks": 21572,
+    "peak_queued": 121
+  }
+]
