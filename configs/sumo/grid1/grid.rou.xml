@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+  <vType id="car" length="5" maxSpeed="10" />
+  <route id="r0" edges="n0_1__n1_1 n1_1__n2_1" />
+  <flow id="f0" route="r0" type="car" begin="0" end="300" period="5" />
+  <route id="r1" edges="n1_0__n1_1 n1_1__n1_2" />
+  <flow id="f1" route="r1" type="car" begin="0" end="300" period="5" />
+  <route id="r2" edges="n1_2__n1_1 n1_1__n1_0" />
+  <flow id="f2" route="r2" type="car" begin="0" end="300" period="5" />
+  <route id="r3" edges="n2_1__n1_1 n1_1__n0_1" />
+  <flow id="f3" route="r3" type="car" begin="0" end="300" period="5" />
+</routes>
