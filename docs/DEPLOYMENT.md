@@ -1,0 +1,3 @@
+# Deployment — local simulation
+
+Run from repository root with Python 3.11+; only Python 3.13.5/Linux verified. `python -m flowsync serve --port 8080` binds 127.0.0.1. Stop with Ctrl+C. Verify `/health` and `/api/v1/state`. No runtime external package required for local core. Optional training/vision/SUMO dependencies are separate and not fully locked; see environment and install log. CI matrix 3.11/3.13 is supplied but not executed remotely. Docker build is unverified; on Linux `docker build -t flowsync-local .` then `docker run --rm --network host flowsync-local` keeps loopback scope. Avoid public ingress. For other platforms run Python directly. The stdlib HTTP server is development-only, not hardened for Internet deployment.
