@@ -1,0 +1,5 @@
+# Threat model
+
+Assets: observations, experimental models, logs, source ownership, and local console availability. Trust boundary: local machine only. Fixed routes, host check on GET, loopback bind, no mutating endpoint, no CDN, textContent DOM rendering, CSP, no path traversal file lookup, bounded request workers and socket timeout. Offline inputs have per-record limits and sequence validation. JSON actor is loaded without pickle. Legacy .pt and SB3 ZIP files are quarantined, not automatically loaded. Optional video adapter requires explicit trust and hash; hashes prove identity, not absence of executable content.
+
+Not assessed: authenticated multi-tenant network service, TLS termination, dependency CVEs, full SBOM, denial-of-service resistance, sandbox escape from third-party checkpoint deserialization. Do not expose the local server publicly or run untrusted models. Store footage outside repository, with access control and minimum retention. Do not publish team-confidential documents, footage or weights without rights review. No license plate recognition or identity tracking is implemented.
