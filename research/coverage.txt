@@ -1,0 +1,17 @@
+Name                       Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------
+flowsync/__init__.py           0      0      0      0   100%
+flowsync/__main__.py          14     14      6      0     0%   1-16
+flowsync/benchmark.py         27     27     12      0     0%   1-29
+flowsync/engine.py            83      0     28      2    98%   79->85, 92->95
+flowsync/learning.py           8      0      2      0   100%
+flowsync/network.py           77      0     36      1    99%   17->exit
+flowsync/perception.py        47      0     20      3    96%   46->exit, 49->48, 53->48
+flowsync/replay.py            17      0     12      4    86%   10->exit, 12->exit, 14->exit, 16->exit
+flowsync/server.py            59     12     28      3    80%   13->exit, 15-16, 20-21, 49->exit, 51, 57-62, 64
+flowsync/sumo_runner.py       38     25     18      1    32%   20-44, 46
+flowsync/sumo_tools.py        38      7     28      2    80%   8->exit, 36-41, 43
+flowsync/train.py             36     36     14      0     0%   2-39
+flowsync/vision_video.py      43     32     22      3    22%   12, 15-22, 26-47, 49
+----------------------------------------------------------------------
+TOTAL                        487    153    226     19    67%
