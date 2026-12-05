@@ -19,6 +19,20 @@
 
 </div>
 
+## Multi-Agent Reinforcement Learning in Action
+
+<p align="center">
+  <img src="https://github.com/CODERUDRA-X/CODERUDRAX-FlowSync-AI/blob/main/assets/VID-20260316-WA0057-ezgif.com-video-to-gif-converter.gif" alt="FlowSync AI Simulation" width="100%" />
+</p>
+
+<p align="center">
+  <em>
+    Original FlowSync AI research prototype demonstrating
+    multi-agent PPO, dynamic traffic signals, vehicle
+    movement and real-time simulation analytics.
+  </em>
+</p>
+
 > [!IMPORTANT]
 > **Research software candidate — not certified traffic infrastructure.** The current implementation operates in synthetic simulation and offline advisory replay only. It neither connects to nor actuates physical traffic signals. All numerical performance results on this page are synthetic or local compute measurements, not real-world traffic outcomes.
 
