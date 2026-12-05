@@ -1,0 +1,30 @@
+{
+  "evidence": "local_synthetic_compute_only",
+  "ticks": 10000,
+  "elapsed_seconds": 0.8282844130000058,
+  "step_ms": {
+    "p50": 0.081043,
+    "p95": 0.097808,
+    "p99": 0.110537
+  },
+  "summary": {
+    "evidence": "synthetic_linked_queue",
+    "seed": 42,
+    "scenario": "surge",
+    "policy": "actuated",
+    "ticks": 10000,
+    "arrived": 41379,
+    "completed": 28570,
+    "remaining": 12809,
+    "queue_vehicle_ticks": 68889554,
+    "peak_queued": 12814,
+    "p95_queued": 12746,
+    "completed_mean_trip_ticks": 1495.015225761288,
+    "emergency_arrivals": 0,
+    "emergency_completed": 0,
+    "emergency_mean_trip_ticks": null,
+    "spillback_blocks": 33,
+    "invalid_samples": 0,
+    "transition_violations": 0
+  }
+}
