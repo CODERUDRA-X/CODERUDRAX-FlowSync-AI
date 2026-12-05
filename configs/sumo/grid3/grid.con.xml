@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+  <connection from="n0_1__n1_1" to="n1_1__n2_1" fromLane="0" toLane="0" />
+  <connection from="n2_1__n1_1" to="n1_1__n0_1" fromLane="0" toLane="0" />
+  <connection from="n1_0__n1_1" to="n1_1__n1_2" fromLane="0" toLane="0" />
+  <connection from="n1_2__n1_1" to="n1_1__n1_0" fromLane="0" toLane="0" />
+  <connection from="n0_2__n1_2" to="n1_2__n2_2" fromLane="0" toLane="0" />
+  <connection from="n2_2__n1_2" to="n1_2__n0_2" fromLane="0" toLane="0" />
+  <connection from="n1_1__n1_2" to="n1_2__n1_3" fromLane="0" toLane="0" />
+  <connection from="n1_3__n1_2" to="n1_2__n1_1" fromLane="0" toLane="0" />
+  <connection from="n0_3__n1_3" to="n1_3__n2_3" fromLane="0" toLane="0" />
+  <connection from="n2_3__n1_3" to="n1_3__n0_3" fromLane="0" toLane="0" />
+  <connection from="n1_2__n1_3" to="n1_3__n1_4" fromLane="0" toLane="0" />
+  <connection from="n1_4__n1_3" to="n1_3__n1_2" fromLane="0" toLane="0" />
+  <connection from="n1_1__n2_1" to="n2_1__n3_1" fromLane="0" toLane="0" />
+  <connection from="n3_1__n2_1" to="n2_1__n1_1" fromLane="0" toLane="0" />
+  <connection from="n2_0__n2_1" to="n2_1__n2_2" fromLane="0" toLane="0" />
+  <connection from="n2_2__n2_1" to="n2_1__n2_0" fromLane="0" toLane="0" />
+  <connection from="n1_2__n2_2" to="n2_2__n3_2" fromLane="0" toLane="0" />
+  <connection from="n3_2__n2_2" to="n2_2__n1_2" fromLane="0" toLane="0" />
+  <connection from="n2_1__n2_2" to="n2_2__n2_3" fromLane="0" toLane="0" />
+  <connection from="n2_3__n2_2" to="n2_2__n2_1" fromLane="0" toLane="0" />
+  <connection from="n1_3__n2_3" to="n2_3__n3_3" fromLane="0" toLane="0" />
+  <connection from="n3_3__n2_3" to="n2_3__n1_3" fromLane="0" toLane="0" />
+  <connection from="n2_2__n2_3" to="n2_3__n2_4" fromLane="0" toLane="0" />
+  <connection from="n2_4__n2_3" to="n2_3__n2_2" fromLane="0" toLane="0" />
+  <connection from="n2_1__n3_1" to="n3_1__n4_1" fromLane="0" toLane="0" />
+  <connection from="n4_1__n3_1" to="n3_1__n2_1" fromLane="0" toLane="0" />
+  <connection from="n3_0__n3_1" to="n3_1__n3_2" fromLane="0" toLane="0" />
+  <connection from="n3_2__n3_1" to="n3_1__n3_0" fromLane="0" toLane="0" />
+  <connection from="n2_2__n3_2" to="n3_2__n4_2" fromLane="0" toLane="0" />
+  <connection from="n4_2__n3_2" to="n3_2__n2_2" fromLane="0" toLane="0" />
+  <connection from="n3_1__n3_2" to="n3_2__n3_3" fromLane="0" toLane="0" />
+  <connection from="n3_3__n3_2" to="n3_2__n3_1" fromLane="0" toLane="0" />
+  <connection from="n2_3__n3_3" to="n3_3__n4_3" fromLane="0" toLane="0" />
+  <connection from="n4_3__n3_3" to="n3_3__n2_3" fromLane="0" toLane="0" />
+  <connection from="n3_2__n3_3" to="n3_3__n3_4" fromLane="0" toLane="0" />
+  <connection from="n3_4__n3_3" to="n3_3__n3_2" fromLane="0" toLane="0" />
+</connections>
