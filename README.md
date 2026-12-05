@@ -35,9 +35,6 @@
   </em>
 </p>
 
-> [!IMPORTANT]
-> **Research software candidate — not certified traffic infrastructure.** The current implementation operates in synthetic simulation and offline advisory replay only. It neither connects to nor actuates physical traffic signals. All numerical performance results on this page are synthetic or local compute measurements, not real-world traffic outcomes.
-
 ## Why FlowSync exists
 
 Fixed schedules cannot always respond effectively to changing demand, heterogeneous vehicle mixes, downstream congestion and emergency vehicles. FlowSync began as a camera-to-decision hackathon prototype at **UHack 4.0**. The 2.0 release consolidates that foundation into a modular research system that can compare decision policies on repeatable traffic scenarios, inspect the reasons for modeled transitions and retain evidence of failures as well as successes.
