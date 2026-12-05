@@ -1,0 +1,12 @@
+{
+  "source": "FlowSync-AI-2.0-RC1.zip",
+  "method": "Offline Chromium render using original HTML/CSS/JS and actual Store snapshot; fetch shim supplies recorded state and real benchmark JSON. Live browser navigation blocked by administrator policy.",
+  "snapshot_tick": 79,
+  "scenario": "emergency",
+  "benchmark_selection": "mixed",
+  "page_errors": [],
+  "viewports": [
+    "1440x1080",
+    "390x844"
+  ]
+}
