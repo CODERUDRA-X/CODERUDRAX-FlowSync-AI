@@ -1,0 +1,25 @@
+test_clearance_emergency (test_engine.EngineTests.test_clearance_emergency) ... ok
+test_config_clock (test_engine.EngineTests.test_config_clock) ... ok
+test_conflicting (test_engine.EngineTests.test_conflicting) ... ok
+test_fault_fallback (test_engine.EngineTests.test_fault_fallback) ... ok
+test_features (test_engine.EngineTests.test_features) ... ok
+test_invalid (test_engine.EngineTests.test_invalid) ... ok
+test_policy (test_engine.EngineTests.test_policy) ... ok
+test_random_transition_invariants (test_engine.EngineTests.test_random_transition_invariants) ... ok
+test_startup (test_engine.EngineTests.test_startup) ... ok
+test_demand_invalid (test_integration.Integration.test_demand_invalid) ... ok
+test_http (test_integration.Integration.test_http) ... ok
+test_model (test_integration.Integration.test_model) ... ok
+test_network (test_integration.Integration.test_network) ... ok
+test_perception (test_integration.Integration.test_perception) ... ok
+test_repeatability (test_integration.Integration.test_repeatability) ... ok
+test_replay (test_integration.Integration.test_replay) ... ok
+test_sumo_inputs (test_integration.Integration.test_sumo_inputs) ... ok
+test_trust (test_integration.Integration.test_trust) ... ok
+test_axes (test_sumo_mapping.Mapping.test_axes) ... ok
+test_chars (test_sumo_mapping.Mapping.test_chars) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.798s
+
+OK
