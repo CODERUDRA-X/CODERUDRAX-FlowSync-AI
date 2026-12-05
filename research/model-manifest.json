@@ -1,0 +1,50 @@
+[
+  {
+    "path": "legacy/iitm/best.pt",
+    "sha256": "2f7dfab70333a71a4b63968ef0da4c2a5ce26b7ad45f46a2c1d3ee0e83940d60",
+    "bytes": 6249258,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/best_old.pt",
+    "sha256": "2ed70cfd4468a5606fd629a061b07b920eb933ba247aac5beef3f300acfad063",
+    "bytes": 6229930,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/ma_logs/agent_NE.zip",
+    "sha256": "fce60823d2fe7958562f45b9d604539caae8550c965c6863ffdc4e87381bc1f7",
+    "bytes": 146113,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/ma_logs/agent_NW.zip",
+    "sha256": "84025bc8759fccf269f319d9af4c0bf017a186bed7f735cef2261e064fe8846b",
+    "bytes": 146113,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/ma_logs/agent_SE.zip",
+    "sha256": "6c296b05596c82912bd0ebdc7b0c09816208f1435006af4dff9053a1d93b9797",
+    "bytes": 146113,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/ma_logs/agent_SW.zip",
+    "sha256": "200a9476cc5edcf88714747b73eea553a1946db5289720f0da848edab639fbe7",
+    "bytes": 146113,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "legacy/iitm/yolov8n.pt",
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "bytes": 6549796,
+    "status": "quarantined_unvalidated_pickle_checkpoint"
+  },
+  {
+    "path": "research/models/shared-ppo.json",
+    "sha256": "c8cef82a14d677ef74f13df0830d77c4b5bfaec176ab332a06673fa58d90a0d4",
+    "bytes": 1554,
+    "status": "research_only_json"
+  }
+]
