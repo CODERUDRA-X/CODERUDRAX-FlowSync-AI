@@ -1,0 +1,21 @@
+{
+  "evidence": "synthetic_only",
+  "runs": 360,
+  "ticks": 240,
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "elapsed_seconds": 7.577274414000044,
+  "limitations": "Fixed horizon, no warm-up/cool-down, no pedestrians/turns/emissions; unfinished vehicles retained in queue integral. Bootstrap exploratory, no multiplicity correction."
+}
